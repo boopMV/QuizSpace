@@ -1,0 +1,121 @@
+<template id="reports">
+  <section class="report">
+    <div class="page-title">
+      <h1></h1>
+      <div class="row">
+        <button class="icon refresh" title="Обновить" aria-label="Обновить">
+          <i data-icon="refresh"></i>
+        </button>
+        <button class="secondary print">
+          <i data-icon="print"></i>
+          Печать / PDF
+        </button>
+      </div>
+    </div>
+    <div class="filters">
+      <select id="by-quiz" aria-label="Тест">
+        <option value="active">Текущие тесты</option>
+        <option value="">Все тесты с архивом</option>
+      </select>
+      <select id="by-student" aria-label="Студент">
+        <option value="">Все студенты</option>
+      </select>
+    </div>
+    <p class="print-filter"></p>
+    <div class="stats">
+      <div class="metric">
+        <p>Всего попыток</p>
+        <strong id="attempts"></strong>
+      </div>
+      <div class="metric">
+        <p>Средний результат</p>
+        <strong id="average"></strong>
+        <small id="score"></small>
+      </div>
+      <div class="metric">
+        <p id="extra-label"></p>
+        <strong id="extra"></strong>
+      </div>
+      <div class="distribution">
+        <h2>Распределение результатов</h2>
+        <div id="buckets"></div>
+      </div>
+    </div>
+    <div class="section-title">
+      <h2>История попыток</h2>
+      <select id="sort" aria-label="Сортировка попыток">
+        <option value="recent">Сначала новые</option>
+        <option value="best">Сначала лучшие</option>
+        <option value="lowest">Сначала низкие баллы</option>
+      </select>
+    </div>
+    <div id="history"></div>
+  </section>
+</template>
+<template id="bucket">
+  <div class="bucket">
+    <span></span>
+    <progress></progress>
+    <b></b>
+  </div>
+</template>
+<template id="result-line">
+  <button class="result-line">
+    <span class="symbol"></span>
+    <span class="summary-label">
+      <b></b>
+      <small></small>
+    </span>
+    <time></time>
+    <span class="score"></span>
+    <progress max="100" aria-label="Процент баллов"></progress>
+    <b class="percent"></b>
+    <i data-icon="right"></i>
+  </button>
+</template>
+<template id="review">
+  <section class="review">
+    <div class="page-title">
+      <h1>Результат теста</h1>
+      <button class="secondary print">
+        <i data-icon="print"></i>
+        Печать / PDF
+      </button>
+    </div>
+    <div class="sheet total">
+      <div class="ring"><b></b></div>
+      <div>
+        <h2></h2>
+        <p></p>
+        <strong></strong>
+        <small></small>
+      </div>
+    </div>
+    <div class="section-title">
+      <h2>Разбор ответов</h2>
+      <label class="only-errors">
+        <input type="checkbox" />
+        Только ошибки
+      </label>
+    </div>
+    <div id="breakdown"></div>
+    <div class="row spread">
+      <a class="secondary" href="#catalog">К тестам</a>
+      <a href="#reports">
+        К результатам
+        <i data-icon="arrow"></i>
+      </a>
+    </div>
+  </section>
+</template>
+<template id="review-item">
+  <article class="review-item">
+    <div class="row spread">
+      <strong></strong>
+      <b></b>
+    </div>
+    <h3></h3>
+    <p class="answer"></p>
+    <p class="solution"></p>
+  </article>
+</template>

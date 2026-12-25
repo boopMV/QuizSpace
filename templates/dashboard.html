@@ -1,0 +1,104 @@
+<template id="overview">
+  <section class="overview">
+    <div class="page-title">
+      <h1></h1>
+      <a class="progress-link" href="#reports">
+        <span class="progress-title">
+          <span>Мой прогресс</span>
+          <strong></strong>
+        </span>
+        <progress aria-label="Пройдено тестов"></progress>
+      </a>
+      <a class="primary create" href="#builder" hidden>
+        <i data-icon="plus"></i>
+        Создать тест
+      </a>
+    </div>
+    <article class="feature">
+      <div class="feature-text">
+        <div class="kicker"><span></span></div>
+        <h2></h2>
+        <div class="meta">
+          <span class="count"></span>
+          <span class="minutes"></span>
+          <span class="points"></span>
+        </div>
+        <button class="primary">
+          <span></span>
+          <i data-icon="arrow"></i>
+        </button>
+      </div>
+    </article>
+    <div class="section-title">
+      <h2 id="list-title"></h2>
+      <div class="row">
+        <a href="#catalog" class="see-all">
+          Все тесты
+          <i data-icon="arrow"></i>
+        </a>
+        <div class="view-slot"></div>
+      </div>
+    </div>
+    <div class="list-slot"></div>
+  </section>
+</template>
+<template id="catalog">
+  <section class="catalog">
+    <div class="page-title">
+      <h1></h1>
+      <a class="primary create" href="#builder" hidden>
+        <i data-icon="plus"></i>
+        Создать тест
+      </a>
+    </div>
+    <div class="filters">
+      <div class="tabs"></div>
+      <label class="search">
+        <i data-icon="search"></i>
+        <input
+          aria-label="Поиск по названию или предмету"
+          type="search"
+          placeholder="Найти тест или предмет"
+        />
+      </label>
+      <div class="view-slot"></div>
+    </div>
+    <div class="list-slot"></div>
+  </section>
+</template>
+<template id="view-switch">
+  <div class="switch" role="group" aria-label="Отображение тестов">
+    <button data-view="tiles" title="Карточки" aria-label="Карточки">
+      <i data-icon="overview"></i>
+    </button>
+    <button data-view="rows" title="Список" aria-label="Список">
+      <i data-icon="list"></i>
+    </button>
+  </div>
+</template>
+<template id="quiz-line">
+  <article class="quiz">
+    <div class="cover" aria-hidden="true"></div>
+    <div class="info">
+      <div class="row spread">
+        <small></small>
+        <span class="status"></span>
+      </div>
+      <h3></h3>
+    </div>
+    <div class="card-actions">
+      <div class="meta">
+        <span class="count"></span>
+        <span class="minutes"></span>
+      </div>
+      <button class="row-action">
+        <span></span>
+        <i data-icon="arrow"></i>
+      </button>
+      <div class="quiz-tools" hidden>
+        <button class="icon archive"></button>
+        <button class="icon delete-quiz" title="Удалить тест" data-icon="trash"></button>
+      </div>
+    </div>
+  </article>
+</template>

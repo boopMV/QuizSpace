@@ -1,0 +1,56 @@
+<template id="attempt">
+  <section class="exam">
+    <div class="page-title">
+      <h1></h1>
+      <button class="leave">
+        <i data-icon="left"></i>
+        К списку тестов
+      </button>
+    </div>
+    <div class="navigator">
+      <div class="row spread">
+        <p id="counter"></p>
+        <div class="timer" aria-label="Осталось времени">
+          <i data-icon="clock"></i>
+          <b></b>
+        </div>
+      </div>
+      <progress aria-label="Отвечено"></progress>
+      <div id="numbers" role="group" aria-label="Переход к вопросу"></div>
+    </div>
+    <article class="sheet taking">
+      <div class="row spread">
+        <span class="kicker"></span>
+        <b class="reward"></b>
+      </div>
+      <h2></h2>
+      <p id="help"></p>
+      <div id="response"></div>
+      <div class="row controls">
+        <button class="secondary" id="previous">
+          <i data-icon="left"></i>
+          Назад
+        </button>
+        <small id="save-status" role="status"></small>
+        <button class="primary" id="next">
+          <span></span>
+          <i data-icon="arrow"></i>
+        </button>
+      </div>
+    </article>
+    <button id="finish">
+      Завершить тест
+      <i data-icon="check"></i>
+    </button>
+  </section>
+</template>
+<template id="variant">
+  <label class="choice">
+    <b aria-hidden="true"></b>
+    <span></span>
+    <input name="answer" type="radio" />
+  </label>
+</template>
+<template id="free-text">
+  <input type="text" maxlength="300" aria-label="Ваш ответ" placeholder="Напиши ответ" />
+</template>

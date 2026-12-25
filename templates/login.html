@@ -1,0 +1,58 @@
+<template id="login">
+  <main class="login">
+    <section class="login-inner">
+      <div class="login-poster" aria-hidden="true"></div>
+      <h1 class="brand">
+        <img src="/static/art/mark.svg" alt="" />
+        QuizSpace
+      </h1>
+      <p>Выбери роль для быстрого входа</p>
+      <div class="roles">
+        <button data-role="student">
+          <i data-icon="student"></i>
+          Студент
+        </button>
+        <button data-role="teacher">
+          <i data-icon="teacher"></i>
+          Преподаватель
+        </button>
+      </div>
+      <details>
+        <summary>Войти по логину <i data-icon="right"></i></summary>
+        <form id="credentials">
+          <label>
+            Логин
+            <input
+              name="login"
+              placeholder="Логин"
+              required
+              maxlength="60"
+              autocomplete="username"
+            />
+          </label>
+          <label>
+            Пароль
+            <span class="password">
+              <input
+                type="password"
+                name="password"
+                autocomplete="current-password"
+                maxlength="200"
+                required
+                placeholder="Пароль"
+              />
+              <button type="button" class="icon" id="eye" aria-label="Показать пароль">
+                <i data-icon="eye"></i>
+              </button>
+            </span>
+          </label>
+          <button class="primary">
+            Войти
+            <i data-icon="arrow"></i>
+          </button>
+        </form>
+      </details>
+      <p class="error" role="alert"></p>
+    </section>
+  </main>
+</template>

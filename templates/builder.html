@@ -1,0 +1,119 @@
+<template id="builder">
+  <form id="editor">
+    <div class="page-title">
+      <h1>Новый тест</h1>
+    </div>
+    <div class="editor-grid">
+      <div>
+        <section class="sheet settings">
+          <h2>Основные настройки</h2>
+          <label>
+            Название теста
+            <input
+              name="title"
+              placeholder="Например, Системы счисления"
+              required
+              maxlength="100"
+            />
+          </label>
+          <div class="fields">
+            <label>
+              Дисциплина
+              <select name="theme"></select>
+            </label>
+            <label>
+              Время, мин
+              <input name="minutes" type="number" value="10" min="1" max="180" required />
+            </label>
+          </div>
+        </section>
+        <div id="questions"></div>
+        <button id="add" type="button" class="secondary">
+          <i data-icon="plus"></i>
+          Добавить вопрос
+        </button>
+      </div>
+      <aside class="sheet editor-summary">
+        <h2>Структура теста</h2>
+        <dl>
+          <dt>Вопросов</dt>
+          <dd id="total-count"></dd>
+          <dt>Максимум баллов</dt>
+          <dd id="total-points"></dd>
+          <dt>Время</dt>
+          <dd id="total-time"></dd>
+        </dl>
+        <div id="outline" role="group" aria-label="Перейти к вопросу"></div>
+        <p>После публикации тест появится у всех студентов.</p>
+        <button class="primary" type="submit">
+          <i data-icon="check"></i>
+          Опубликовать тест
+        </button>
+        <button type="button" class="secondary" id="cancel">Отменить</button>
+      </aside>
+    </div>
+  </form>
+</template>
+<template id="question-editor">
+  <section class="sheet question-editor">
+    <div class="row spread">
+      <h2></h2>
+      <div class="row">
+        <button type="button" class="icon up" title="Выше" aria-label="Переместить выше">
+          <i data-icon="up"></i>
+        </button>
+        <button type="button" class="icon down" title="Ниже" aria-label="Переместить ниже">
+          <i data-icon="down"></i>
+        </button>
+        <button
+          type="button"
+          class="icon remove"
+          title="Удалить вопрос"
+          aria-label="Удалить вопрос"
+        >
+          <i data-icon="trash"></i>
+        </button>
+      </div>
+    </div>
+    <label>
+      Текст вопроса
+      <textarea rows="2" required maxlength="600" placeholder="Введите вопрос"></textarea>
+    </label>
+    <div class="fields">
+      <label>
+        Тип ответа
+        <select class="kind">
+          <option value="one">Один вариант</option>
+          <option value="many">Несколько вариантов</option>
+          <option value="text">Открытый ответ</option>
+        </select>
+      </label>
+      <label>
+        Баллы
+        <input class="points" type="number" required min="1" max="100" value="1" />
+      </label>
+    </div>
+    <label class="solution" hidden>
+      Правильный ответ
+      <input maxlength="300" placeholder="Введите эталонный ответ" />
+      <small>Регистр и лишние пробелы не учитываются.</small>
+    </label>
+    <div class="options">
+      <p></p>
+      <div class="variants"></div>
+      <button type="button" class="add-option link">
+        <i data-icon="plus"></i>
+        Добавить вариант
+      </button>
+    </div>
+  </section>
+</template>
+<template id="option-editor">
+  <div class="row option">
+    <input type="radio" class="correct" />
+    <input type="text" class="option-text" maxlength="300" />
+    <button type="button" class="icon" aria-label="Удалить вариант">
+      <i data-icon="x"></i>
+    </button>
+  </div>
+</template>

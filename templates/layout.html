@@ -1,0 +1,29 @@
+<template id="layout">
+  <div class="workspace">
+    <header class="masthead">
+      <div class="wrap bar">
+        <a class="brand" href="#overview">
+          <img src="/static/art/mark.svg" alt="" />
+          QuizSpace
+        </a>
+        <nav aria-label="Разделы">
+          <a href="#overview">Обзор</a>
+          <a href="#catalog" id="catalog-label">Все тесты</a>
+          <a href="#reports" id="reports-label">Мои результаты</a>
+          <a href="#archive" hidden>Архив</a>
+        </nav>
+        <div class="profile">
+          <span id="initials"></span>
+          <div>
+            <b id="name"></b>
+            <small id="role"></small>
+          </div>
+          <button id="logout" title="Выйти" aria-label="Выйти" class="icon">
+            <i data-icon="exit"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="content wrap" id="page"></main>
+  </div>
+</template>
